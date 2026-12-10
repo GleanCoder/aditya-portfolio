@@ -1,0 +1,11 @@
+---
+import { site } from "../data/site";
+---
+<header class="border-b border-line">
+  <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-6 text-sm">
+    <a href="/" class="text-accent font-bold">{site.name}</a>
+    <nav class="flex gap-5 text-muted">
+      {site.nav.map((n) => <a href={n.href} class:list={["transition-colors hover:text-fg", Astro.url.pathname.startsWith(n.href) && "text-accent"]}>{n.label}</a>)}
+    </nav>
+  </div>
+</header>

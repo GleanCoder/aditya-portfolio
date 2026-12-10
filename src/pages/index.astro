@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import ContributionGraph from "../components/ContributionGraph";
+import Contributions from "../components/Contributions";
+import HireForm from "../components/HireForm";
+import { site } from "../data/site";
+const Cmd = "mb-4 text-xs text-muted";
+---
+<Layout>
+  <Hero />
+  <section class="py-10"><ContributionGraph client:visible /></section>
+  <section class="py-10">
+    <p class={Cmd}><span class="text-accent">$</span> cat experience.log</p>
+    <ul>
+      {site.experience.map((e, i) => {
+        const c = [
+          { dot: "bg-lime", text: "text-lime" },
+          { dot: "bg-green", text: "text-green" },
+          { dot: "bg-orange", text: "text-orange" },
+        ][i % 3];
+        const last = i === site.experience.length - 1;
+        return (
+          <li class="relative pb-10 pl-10 last:pb-0">
+            {!last && <span class="absolute -bottom-2 left-[4px] top-3 w-px bg-line" />}
+            <span class={`absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full ${c.dot}`} />
+            <h3 class={`text-sm ${c.text}`}>{e.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-fg">{e.body}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+  <section class="py-10">
+    <Contributions client:visible />
+  </section>
+  <section class="py-10">
+    <p class={Cmd}><span class="text-accent">$</span> cat why-hire-me.md</p>
+    <div class="space-y-4 border border-line p-6 text-sm leading-relaxed text-muted">
+      {site.whyHire.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+  <section class="py-10">
+    <p class={Cmd}><span class="text-accent">$</span> cat hire.me</p>
+    <HireForm client:visible />
+  </section>
+</Layout>

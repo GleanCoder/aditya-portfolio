@@ -1,0 +1,43 @@
+---
+import { site } from "../data/site";
+import AsciiPortrait from "./AsciiPortrait";
+import Icon from "./Icon";
+const colorClass = {
+  green: "text-green", aqua: "text-aqua", purple: "text-purple", lime: "text-lime",
+  orange: "text-orange", red: "text-red", blue: "text-blue",
+};
+---
+<section id="top" class="grid items-center gap-10 py-16 md:grid-cols-[minmax(0,460px)_1fr]">
+  <div class="flex justify-center"><AsciiPortrait client:visible /></div>
+  <div class="relative">
+    <p class="text-xs text-muted">~ whoami</p>
+    <h1 class="mt-1 text-5xl font-bold">{site.name}</h1>
+    {site.status && (
+      <div
+        id="status-badge"
+        class="stamp absolute right-2 top-0 z-20 -rotate-[16deg] cursor-pointer select-none rounded-sm border border-accent/50 bg-bg px-1.5 py-1 transition-transform duration-300 ease-out hover:rotate-0 md:right-12 md:cursor-default"
+      >
+        <div class="whitespace-nowrap border border-accent/30 px-2.5 py-0.5">
+          <span class="text-xs font-bold tracking-widest text-accent md:text-sm">{site.status}</span>
+        </div>
+      </div>
+    )}
+    <p class="mt-5 max-w-md text-muted">{site.tagline}</p>
+    <ul class="mt-5 flex flex-wrap gap-2">
+      {site.skills.map((s) => (
+        <li class={`border border-line px-2 py-0.5 text-xs ${colorClass[s.color]}`}>{s.name}</li>
+      ))}
+    </ul>
+    <div class="mt-6 flex gap-4 text-muted">
+      {site.socials.map((s) => (
+        <a href={s.href} aria-label={s.label} class="hover:text-fg transition-colors"><Icon name={s.icon} client:load /></a>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  // touch devices have no hover: tap the stamp to straighten it / tilt it back
+  document.getElementById("status-badge")?.addEventListener("click", (e) => {
+    (e.currentTarget as HTMLElement).classList.toggle("rotate-0");
+  });
+</script>

@@ -1,0 +1,49 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { gears, gearIntro, gearOutro } from "../data/gears";
+const color = {
+  green: "text-green", aqua: "text-aqua", purple: "text-purple", lime: "text-lime",
+  orange: "text-orange", red: "text-red", blue: "text-blue",
+};
+const groups = gears.filter((g) => g.items.length || g.image);
+---
+<Layout title="gears">
+  <section class="py-12">
+    <p class="mb-2 text-xs text-muted"><span class="text-accent">$</span> cat gears.md</p>
+    <p class="mb-12 text-sm text-muted">{gearIntro}</p>
+
+    <div class="space-y-12">
+      {groups.map((g) => (
+        <div>
+          <h2 class={`mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] ${color[g.color]}`}>
+            <span class="inline-block h-2 w-2 rounded-full bg-current"></span>{g.title}
+          </h2>
+          {g.image && (
+            <figure>
+              <img src={g.image.src} alt={g.image.alt} loading="lazy" class="w-full border border-line" />
+              {g.image.caption && <figcaption class="mt-2 text-xs text-muted">{g.image.caption}</figcaption>}
+            </figure>
+          )}
+          <dl class="space-y-3 text-sm">
+            {g.items.map((it) => (
+              <div class="grid gap-x-8 gap-y-0.5 sm:grid-cols-[170px_1fr]">
+                <dt class="text-[11px] uppercase tracking-widest text-muted">{it.label}</dt>
+                <dd>
+                  {it.href ? (
+                    <a href={it.href} target="_blank" rel="noreferrer" class="text-fg transition-colors hover:text-accent">{it.name} <span class="text-muted">↗</span></a>
+                  ) : (
+                    <span class="text-fg">{it.name}</span>
+                  )}
+                  {it.note && <span class="ml-3 text-xs text-muted">{it.note}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-14 text-xs text-muted">{gearOutro}</p>
+    <p class="mt-6 text-xs text-muted/70">  end of file</p>
+  </section>
+</Layout>

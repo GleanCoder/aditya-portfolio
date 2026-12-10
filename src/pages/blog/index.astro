@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+const posts = (await getCollection("blog", (p) => import.meta.env.DEV || !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }).toLowerCase();
+---
+<Layout title="blog">
+  <section class="py-12">
+    <p class="mb-2 text-xs text-fg/80"><span class="text-accent">$</span> ls blog/</p>
+    <p class="mb-10 text-sm text-fg/70">notes on what i build and what breaks along the way.</p>
+
+    {posts.length === 0 ? (
+      <p class="text-sm text-fg/70">no posts yet. the first one is on its way.</p>
+    ) : (
+      <ul class="divide-y divide-line border-y border-line">
+        {posts.map((p) => (
+          <li>
+            <a href={`/blog/${p.id}`} class="group grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[110px_1fr]">
+              <time datetime={p.data.date.toISOString()} class="text-xs text-fg/60 sm:pt-0.5">{fmt(p.data.date)}</time>
+              <div>
+                <h2 class="text-base font-bold text-[#e6d3ad] transition-colors group-hover:text-accent">
+                  {p.data.title}{p.data.draft && <span class="ml-2 border border-orange/50 px-1.5 py-0.5 text-[10px] font-normal text-orange">draft</span>}
+                </h2>
+                <p class="mt-1 text-sm text-fg/80">{p.data.description}</p>
+                {p.data.tags.length > 0 && <p class="mt-2 text-xs text-green">{p.data.tags.join(" · ")}</p>}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Layout>
