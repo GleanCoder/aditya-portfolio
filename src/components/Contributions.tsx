@@ -21,7 +21,7 @@ function RepoIcon() {
 
 export default function Contributions() {
   const [tab, setTab] = useState<(typeof tabs)[number]>("merged");
-  const [open, setOpen] = useState<number[]>([0]);
+  const [open, setOpen] = useState<number[]>([]);
   const toggle = (i: number) => setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i]));
 
   return (

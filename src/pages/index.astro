@@ -5,7 +5,7 @@ import ContributionGraph from "../components/ContributionGraph";
 import Contributions from "../components/Contributions";
 import HireForm from "../components/HireForm";
 import { site } from "../data/site";
-const Cmd = "mb-4 text-xs text-muted";
+const Cmd = "mb-4 text-xs text-fg/80";
 ---
 <Layout>
   <Hero />
@@ -36,7 +36,7 @@ const Cmd = "mb-4 text-xs text-muted";
   </section>
   <section class="py-10">
     <p class={Cmd}><span class="text-accent">$</span> cat why-hire-me.md</p>
-    <div class="space-y-4 border border-line p-6 text-sm leading-relaxed text-muted">
+    <div class="space-y-4 border border-line p-6 text-sm leading-relaxed text-fg">
       {site.whyHire.map((p) => <p>{p}</p>)}
     </div>
   </section>
