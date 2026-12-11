@@ -58,6 +58,7 @@ export const site = {
         "multilingual: shipped the spanish translation, then added portuguese, russian and polish. skillioz.com now serves 13 languages",
         "eu compliance: terms for the eu, consent checkbox and cookie consent banner",
         "seo and performance: site audit score 67 → 90 (30 oct → 17 nov). og:image coverage 30/52 → 317/317 pages, pages over 300 KB 78 → 2, whole site ~6 MB lighter (team effort; my prs: seo v1 – v3, audit fixes, page-weight cuts)",
+        "and more...",
       ],
     },
   ] as { repo: string; meta: string; items: string[]; open?: string[]; closed?: string[] }[],

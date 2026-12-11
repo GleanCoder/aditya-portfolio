@@ -53,12 +53,16 @@ export default function Contributions() {
                   <Chevron open={isOpen} />
                   <RepoIcon />
                   <span className="flex-1">{c.repo}</span>
-                  <span className="text-[10px] text-muted">{items.length}</span>
+                  <span className="text-[10px] text-muted">{items.filter((it) => !it.startsWith("and more")).length}</span>
                 </button>
                 {isOpen && (
-                  <ul className="relative mb-2 ml-2 space-y-4 border-l border-line/50 pb-2 pl-4">
-                    {items.map((it) => (
-                      <li key={it} className="relative text-sm leading-relaxed text-fg">{it}</li>
+                  <ul className="relative mb-2 ml-3 pb-2">
+                    {items.map((it, j) => (
+                      <li key={it} className="relative flex gap-4 pb-4 last:pb-0">
+                        {j < items.length - 1 && <span className="absolute -bottom-[9px] left-[4px] top-3 w-px bg-line" />}
+                        <span className="relative z-10 mt-[5px] h-[9px] w-[9px] shrink-0 rounded-full border-2 border-bg bg-accent" />
+                        <span className="min-w-0 flex-1 text-sm leading-relaxed text-fg">{it}</span>
+                      </li>
                     ))}
                   </ul>
                 )}
