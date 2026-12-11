@@ -6,38 +6,47 @@ const colorClass = {
   green: "text-green", aqua: "text-aqua", purple: "text-purple", lime: "text-lime",
   orange: "text-orange", red: "text-red", blue: "text-blue",
 };
+const badge = "-rotate-[16deg] select-none rounded-sm border border-accent/50 bg-bg px-1 py-0.5 transition-transform duration-300 z-20";
 ---
-<section id="top" class="grid items-center gap-10 py-16 md:grid-cols-[minmax(0,460px)_1fr]">
-  <div class="flex justify-center"><AsciiPortrait client:visible /></div>
-  <div class="relative">
-    <p class="text-xs text-muted">~ whoami</p>
-    <h1 class="mt-1 text-5xl font-bold">{site.name}</h1>
-    {site.status && (
-      <div
-        id="status-badge"
-        class="stamp absolute right-2 top-0 z-20 -rotate-[16deg] cursor-pointer select-none rounded-sm border border-accent/50 bg-bg px-1.5 py-1 transition-transform duration-300 ease-out hover:rotate-0 md:right-12 md:cursor-default"
-      >
-        <div class="whitespace-nowrap border border-accent/30 px-2.5 py-0.5">
-          <span class="text-xs font-bold tracking-widest text-accent md:text-sm">{site.status}</span>
-        </div>
+<section id="top" class="relative -mt-[51px] min-[944px]:-mx-6 flex w-full flex-col justify-center pb-4 pt-20 md:block md:pb-16 md:pt-24">
+  {site.status && (
+    <div data-mobile-badge class={`${badge} absolute right-4 top-24 cursor-pointer sm:right-2 md:hidden`}>
+      <div class="whitespace-nowrap border border-accent/30 px-1.5 py-px">
+        <span class="text-[9px] font-bold tracking-widest text-accent">{site.status}</span>
       </div>
-    )}
-    <p class="mt-5 max-w-md text-muted">{site.tagline}</p>
-    <ul class="mt-5 flex flex-wrap gap-2">
-      {site.skills.map((s) => (
-        <li class={`border border-line px-2 py-0.5 text-xs ${colorClass[s.color]}`}>{s.name}</li>
-      ))}
-    </ul>
-    <div class="mt-6 flex gap-4 text-muted">
-      {site.socials.map((s) => (
-        <a href={s.href} aria-label={s.label} class="hover:text-fg transition-colors"><Icon name={s.icon} client:load /></a>
-      ))}
+    </div>
+  )}
+  <div class="-mt-10 grid w-full grid-cols-1 items-center gap-10 md:mt-0 md:grid-cols-[auto_1fr] md:gap-14">
+    <div class="fade-in flex flex-col items-center gap-4">
+      <div class="relative w-55 sm:w-65 md:w-75"><AsciiPortrait client:load /></div>
+    </div>
+    <div class="fade-in relative min-w-0" style="animation-delay: 0.12s">
+      {site.status && (
+        <div class={`${badge} absolute right-12 top-0 hidden cursor-default hover:rotate-0 md:block`}>
+          <div class="whitespace-nowrap border border-accent/30 px-1.5 py-px">
+            <span class="text-[10px] font-bold tracking-widest text-accent">{site.status}</span>
+          </div>
+        </div>
+      )}
+      <p class="mb-1.5 flex items-center pt-1 text-xs tracking-wide text-muted sm:pt-0"><span class="mr-2 text-accent">~</span>whoami</p>
+      <h1 class="flex items-center text-3xl font-bold leading-none tracking-tight text-fg md:text-5xl">{site.name}</h1>
+      <p class="mt-4 max-w-lg text-[15px] leading-relaxed text-muted md:text-base">{site.tagline}</p>
+      <ul class="mt-5 flex flex-wrap gap-1.5">
+        {site.skills.map((s) => (
+          <li class={`rounded-sm border border-line px-2 py-0.5 text-[11px] transition-colors duration-150 hover:border-current/20 ${colorClass[s.color]}`}>{s.name}</li>
+        ))}
+      </ul>
+      <div class="mt-5 flex items-center gap-1">
+        {site.socials.map((s) => (
+          <a href={s.href} aria-label={s.label} class="p-2.5 text-muted transition-colors duration-150 hover:text-accent"><Icon name={s.icon} client:load /></a>
+        ))}
+      </div>
     </div>
   </div>
 </section>
 <script>
   // touch devices have no hover: tap the stamp to straighten it / tilt it back
-  document.getElementById("status-badge")?.addEventListener("click", (e) => {
+  document.querySelector("[data-mobile-badge]")?.addEventListener("click", (e) => {
     (e.currentTarget as HTMLElement).classList.toggle("rotate-0");
   });
 </script>

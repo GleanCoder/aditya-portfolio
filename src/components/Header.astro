@@ -1,11 +1,11 @@
 ---
 import { site } from "../data/site";
 ---
-<header class="border-b border-line">
-  <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-6 text-sm">
-    <a href="/" class="text-accent font-bold">{site.name}</a>
-    <nav class="flex gap-5 text-muted">
-      {site.nav.map((n) => <a href={n.href} class:list={["transition-colors hover:text-fg", Astro.url.pathname.startsWith(n.href) && "text-accent"]}>{n.label}</a>)}
-    </nav>
-  </div>
+<header class="fixed left-0 right-0 top-0 z-50 border-b border-line/50 bg-bg/80 backdrop-blur-md">
+  <nav class="mx-auto flex h-[50px] max-w-4xl items-center justify-between gap-2 px-4 sm:px-6">
+    <a href="/" class="terminal-glow text-sm font-semibold tracking-wider text-accent transition-opacity hover:opacity-80">{site.name}</a>
+    <div class="flex items-center gap-2.5 overflow-x-auto sm:gap-4">
+      {site.nav.map((n) => <a href={n.href} class:list={["whitespace-nowrap text-xs transition-colors duration-150 hover:text-fg", Astro.url.pathname.startsWith(n.href) ? "text-accent" : "text-muted"]}>{n.label}</a>)}
+    </div>
+  </nav>
 </header>

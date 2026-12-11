@@ -22,27 +22,30 @@ function RepoIcon() {
 export default function Contributions() {
   const [tab, setTab] = useState<(typeof tabs)[number]>("merged");
   const [open, setOpen] = useState<number[]>([]);
+  const rows = site.contributions
+    .map((c) => ({ c, items: (tab === "merged" ? c.items : c[tab]) ?? [] }))
+    .filter((r) => r.items.length > 0);
   const toggle = (i: number) => setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i]));
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-between text-xs">
-        <p className="text-fg/80"><span className="text-accent">$</span> cat contributions.md</p>
-        <div className="flex gap-2">
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <p className="text-xs text-muted"><span className="text-accent">$</span> cat contributions.md</p>
+        <div className="flex items-center gap-3 sm:gap-2">
           {tabs.map((t, i) => (
-            <span key={t} className="flex gap-2">
-              <button onClick={() => setTab(t)} className={tab === t ? "text-accent" : "text-fg/60 hover:text-fg"}>{t}</button>
-              {i < tabs.length - 1 && <span className="text-fg/30">/</span>}
+            <span key={t} className="flex items-center gap-3 sm:gap-2">
+              <button onClick={() => { setTab(t); setOpen([]); }} className={`cursor-pointer text-[11px] transition-colors duration-150 ${tab === t ? "text-accent" : "text-muted hover:text-fg"}`}>{t}</button>
+              {i < tabs.length - 1 && <span className="text-xs text-line">/</span>}
             </span>
           ))}
         </div>
       </div>
 
-      {tab !== "merged" ? (
-        <p className="py-4 text-sm text-fg/70">nothing here yet.</p>
+      {rows.length === 0 ? (
+        <p className="py-4 text-sm text-muted">nothing here yet.</p>
       ) : (
         <ul>
-          {site.contributions.map((c, i) => {
+          {rows.map(({ c, items }, i) => {
             const isOpen = open.includes(i);
             return (
               <li key={c.repo}>
@@ -50,16 +53,12 @@ export default function Contributions() {
                   <Chevron open={isOpen} />
                   <RepoIcon />
                   <span className="flex-1">{c.repo}</span>
-                  <span className="text-xs text-fg/60">{c.meta}</span>
+                  <span className="text-[10px] text-muted">{items.length}</span>
                 </button>
                 {isOpen && (
-                  <ul className="relative mb-4 ml-[5px] space-y-3.5 pl-10">
-                    <span className="absolute bottom-2 left-[10px] top-2 w-px bg-purple/40" aria-hidden />
-                    {c.items.map((it) => (
-                      <li key={it} className="relative text-sm leading-relaxed text-fg">
-                        <span className="absolute -left-[34px] top-[9px] h-2 w-2 rounded-full bg-purple" aria-hidden />
-                        {it}
-                      </li>
+                  <ul className="relative mb-2 ml-2 space-y-4 border-l border-line/50 pb-2 pl-4">
+                    {items.map((it) => (
+                      <li key={it} className="relative text-sm leading-relaxed text-fg">{it}</li>
                     ))}
                   </ul>
                 )}

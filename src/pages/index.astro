@@ -5,43 +5,48 @@ import ContributionGraph from "../components/ContributionGraph";
 import Contributions from "../components/Contributions";
 import HireForm from "../components/HireForm";
 import { site } from "../data/site";
-const Cmd = "mb-4 text-xs text-fg/80";
+const Cmd = "text-xs text-muted";
 ---
 <Layout>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://github-contributions-api.jogruber.de" crossorigin />
+  </Fragment>
   <Hero />
-  <section class="py-10"><ContributionGraph client:visible /></section>
-  <section class="py-10">
-    <p class={Cmd}><span class="text-accent">$</span> cat experience.log</p>
-    <ul>
+  <section class="w-full py-10 md:py-12"><ContributionGraph client:load /></section>
+  <section class="w-full py-10 md:py-12">
+    <div class="mb-6 flex items-center justify-between">
+      <p class={Cmd}><span class="text-accent">$</span> cat experience.log</p>
+    </div>
+    <ul class="relative ml-3">
       {site.experience.map((e, i) => {
         const c = [
-          { dot: "bg-lime", text: "text-lime" },
+          { dot: "bg-accent", text: "text-accent" },
           { dot: "bg-green", text: "text-green" },
-          { dot: "bg-orange", text: "text-orange" },
+          { dot: "bg-yellow", text: "text-yellow" },
         ][i % 3];
         const last = i === site.experience.length - 1;
         return (
-          <li class="relative pb-10 pl-10 last:pb-0">
-            {!last && <span class="absolute -bottom-2 left-[4px] top-3 w-px bg-line" />}
-            <span class={`absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full ${c.dot}`} />
-            <h3 class={`text-sm ${c.text}`}>{e.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-fg">{e.body}</p>
+          <li class="relative flex gap-4 pb-6 last:pb-0">
+            {!last && <span class="absolute -bottom-[9px] left-[5px] top-3 w-px bg-line" />}
+            <span class={`relative z-10 mt-1 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-bg ${c.dot}`} />
+            <div class="min-w-0 flex-1">
+              <span class={`text-xs font-medium ${c.text}`}>{e.title}</span>
+              <p class="mt-0.5 text-sm leading-relaxed text-fg">{e.body}</p>
+            </div>
           </li>
         );
       })}
     </ul>
   </section>
-  <section class="py-10">
-    <Contributions client:visible />
-  </section>
-  <section class="py-10">
-    <p class={Cmd}><span class="text-accent">$</span> cat why-hire-me.md</p>
-    <div class="space-y-4 border border-line p-6 text-sm leading-relaxed text-fg">
-      {site.whyHire.map((p) => <p>{p}</p>)}
+  <section class="w-full py-6"><Contributions client:load /></section>
+  <section class="w-full py-10 md:py-12">
+    <p class={`${Cmd} mb-4`}><span class="text-accent">$</span> cat why-hire-me.md</p>
+    <div class="space-y-4 rounded-sm border border-dim/20 p-6">
+      {site.whyHire.map((p) => <p class="font-mono text-sm leading-relaxed text-muted">{p}</p>)}
     </div>
   </section>
-  <section class="py-10">
-    <p class={Cmd}><span class="text-accent">$</span> cat hire.me</p>
-    <HireForm client:visible />
+  <section class="w-full scroll-mt-24 py-6">
+    <p class={`${Cmd} mb-6`}><span class="text-accent">$</span> cat hire.me</p>
+    <HireForm client:load />
   </section>
 </Layout>
